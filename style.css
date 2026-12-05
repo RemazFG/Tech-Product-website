@@ -85,10 +85,269 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
     box-shadow: 0 4px 12px rgba(186, 118, 230, 0.4);
 }
 
-/* --- Header & Footer --- */
-header { background: var(--primary); display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; border-bottom: 1px solid var(--border); }
-.nav-links {color: var(--bg-main); display: flex; gap: 2rem; }
-footer { border-top: 1px solid var(--border); padding: 3rem 5%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4rem; }
+/* --- Navbar Styling --- */
+/* --- Navbar Styling (Dark Purple Theme) --- */
+.site-header {
+    background-color: #3B2E5A; /* Or var(--primary) */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 2rem;
+}
+
+.nav-logo img {
+    height: 42px; /* Slightly larger so SOCO.TECH stays crisp */
+    width: auto;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #E773C1; /* Pink accent pops nicely on dark purple */
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-cart-link {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-cart-link:hover {
+    color: #E773C1;
+}
+
+/* --- Primary Button (Gradient + Gradient Border Hover) --- */
+.btn-primary {
+    background: linear-gradient(to right, #E773C1, #BA76E6);
+    color: white;
+    border: 2px solid transparent;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(to right, #BA76E6, #E773C1) border-box;
+    border: 2px solid transparent;
+    color: #BA76E6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(186, 118, 230, 0.4);
+}
+
+/* --- Footer Styling --- */
+.site-footer {
+    background-color: #3B2E5A;
+    color: white;
+    padding: 4rem 5% 2rem;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-vertical-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.footer-horizontal-top {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start; /* Forces the logo and the links table to start on the exact same top line */
+    gap: 4rem;
+    width: 100%;
+}
+
+.footer-newsletter {
+    flex: 1;
+    max-width: 380px;
+}
+
+.footer-links-wrapper {
+    flex: 1.5;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.footer-links-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    text-align: left;
+    margin-top: 0;
+}
+
+.footer-logo-icon {
+    margin-bottom: 1.5rem;
+}
+
+.footer-logo-img {
+    height: 100px;
+    width: auto;
+    display: block;
+}
+
+.newsletter-desc {
+    margin-bottom: 1.5rem;
+    color: #E5E7EB;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    max-width: 90%;
+}
+
+.newsletter-input-group {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.newsletter-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.newsletter-btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.newsletter-disclaimer {
+    font-size: 0.7rem;
+    color: #9CA3AF;
+    line-height: 1.5;
+    max-width: 95%;
+}
+
+.footer-links-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    text-align: left;
+}
+
+.footer-links-table th {
+    padding-bottom: 1.5rem;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+}
+
+.footer-links-table tbody {
+    line-height: 2.2;
+    font-size: 0.8rem;
+    color: #D1D5DB;
+}
+
+.footer-links-table td {
+    border: none;
+}
+
+.footer-links-table a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.social-icon {
+    font-size: 1rem;
+}
+
+.footer-horizontal-bottom {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+    color: #9CA3AF;
+    font-size: 0.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-horizontal-bottom p {
+    margin: 0;
+}
+
+.footer-legal-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.footer-legal-links a {
+    text-decoration: underline;
+    color: inherit;
+}
 
 /* --- Form Inputs --- */
 .input-group { margin-bottom: 1rem; display: flex; flex-direction: column; }
