@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Soco.Tech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Standard Navbar -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="nav-logo">
+                <img src="images/brand-logo/logo-light-2.png" alt="Soco.Tech Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#products">Products</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#contact">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-cart-link">Cart</a>
+                <a href="signup.html" class="btn-primary">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Product Detail Section -->
+    <main class="detail-container">
+        <a href="index.html#products" class="back-link">&larr; Back to Products</a>
+        
+        <!-- JavaScript loads the clicked product here -->
+        <div id="product-detail-content" class="detail-grid"></div>
+    </main>
+
+    <!-- Paste your exact <footer>...</footer> from index.html here -->
+
+    <script src="products.js"></script>
+</body>
+</html>

@@ -58,50 +58,31 @@
             </div>
         </section>
     <main>
-        <!-- Product Header Section -->
-        <section class="product-header" style="margin-bottom: 2rem;">
-            <p>Featured</p>
-            <!-- Flexbox aligns the H1 on the left and the search/sort controls on the right -->
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-                <h1 style="margin: 0;">The machine for serious work</h1>
-                <div style="display: flex; gap: 1rem; align-items: center;">
-                    <input type="search" id="search" name="search" placeholder="Search Product" style="padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px;"/>
-                    <select id="sort-selector" name="sort-selector" style="padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px;">
-                        <option>Sort by</option>
-                        <option>Price: Low to High</option>
-                        <option>Price: High to Low</option>
-                    </select>
+        <!-- Products Section -->
+        <section id="products" class="products-section">
+            
+            <!-- Header + Search & Sort -->
+            <div class="product-header">
+                <p class="section-eyebrow">Featured</p>
+                <div class="product-header-bar">
+                    <h1>The machine for serious work</h1>
+                    <div class="product-controls">
+                        <input type="search" id="search" placeholder="Search Product" class="control-input" />
+                        <select id="sort-selector" class="control-input">
+                            <option value="default">Sort by</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                        </select>
+                    </div>
                 </div>
             </div>
-        </section>
 
-        <!-- Product Grid -->
-        <section class="product-grid" style="margin-bottom: 6rem;">
-            <div class="product-card">
-                <div class="img-placeholder" style="height: 250px; margin-bottom: 1rem;">Image</div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-                    <strong>Zenbook OLED</strong>
-                    <strong>$1,299</strong>
-                </div>
-                <button class="btn-primary btn-outline" style="width: 100%;">Add to cart</button>
-            </div>
-            <div class="product-card">
-                <div class="img-placeholder" style="height: 250px; margin-bottom: 1rem;">Image</div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-                    <strong>MacBook Pro</strong>
-                    <strong>$1,599</strong>
-                </div>
-                <button class="btn-primary btn-outline" style="width: 100%;">Add to cart</button>
-            </div>
-            <div class="product-card">
-                <div class="img-placeholder" style="height: 250px; margin-bottom: 1rem;">Image</div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-                    <strong>ThinkPad X1</strong>
-                    <strong>$1,449</strong>
-                </div>
-                <button class="btn-primary btn-outline" style="width: 100%;">Add to cart</button>
-            </div>
+            <!-- JavaScript will automatically inject the 4 category rows here -->
+            <div id="categories-container"></div>
+
         </section>
+        <!-- Link the new JS file right before </body> -->
+        <script src="products.js"></script>
 
         <!-- About Section -->
         <section class="about-section" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 6rem;">
