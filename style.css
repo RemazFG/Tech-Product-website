@@ -13,7 +13,15 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
+body { 
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    }
+
 a { text-decoration: none; color: inherit; }
 main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
 
@@ -362,8 +370,152 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
 
 /* --- Specific Page Layouts --- */
 /* Home Page */
-.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 4rem; }
-.hero h1 { font-size: 3rem; line-height: 1.2; margin-bottom: 1rem; }
+/* --- Hero Section --- */
+/* --- Hero Section (Full-Width + Dark Edge Vignette) --- */
+.hero {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: calc(100vh - 75px);
+    /* Deep purple center fading smoothly into darker edges */
+    background: 
+        radial-gradient(circle at 55% 50%, rgba(59, 46, 90, 0.85) 0%, rgba(28, 20, 46, 0.96) 65%, #0e0918 100%);
+    /* Soft inner shadow around all four edges for the faded look */
+    box-shadow: inset 0 0 110px 35px rgba(8, 5, 15, 0.85);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 4rem 5%;
+    margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+/* Keep the subtle pink-to-purple glow behind the laptop only */
+.hero-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(231, 115, 193, 0.35) 0%,
+        rgba(186, 118, 230, 0.15) 50%,
+        transparent 70%
+    );
+    filter: blur(25px);
+    z-index: 1;
+}
+
+/* Left Column */
+.hero-content {
+    flex: 1;
+    min-width: 300px;
+    max-width: 580px;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    background: rgba(231, 115, 193, 0.15);
+    border: 1px solid rgba(231, 115, 193, 0.4);
+    color: #E773C1;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.15;
+    font-weight: 800;
+    margin: 0 0 1.25rem 0;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #E773C1, #BA76E6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #D1D5DB;
+    margin: 0 0 2.25rem 0;
+    max-width: 500px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Secondary Outline Button */
+.btn-outline {
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    border-color: #E773C1;
+    color: #E773C1;
+    transform: translateY(-2px);
+}
+
+/* Right Column (Product Visual + Ambient Glow) */
+.hero-visual {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(231, 115, 193, 0.35) 0%, rgba(186, 118, 230, 0.15) 50%, transparent 70%);
+    filter: blur(25px);
+    z-index: 1;
+}
+
+.hero-img {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.35));
+}
+/* product sections */
 .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 4rem; }
 .product-card .img-placeholder { height: 250px; margin-bottom: 1rem; }
 .contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; margin: 4rem 0; }
