@@ -150,6 +150,11 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
     color: #E773C1;
 }
 
+/* Centers the logo on minimal pages (Login, Signup, Payment) */
+.navbar-minimal {
+    justify-content: center;
+}
+
 /* --- Primary Button (Gradient + Gradient Border Hover) --- */
 .btn-primary {
     background: linear-gradient(to right, #E773C1, #BA76E6);
