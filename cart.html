@@ -26,35 +26,83 @@
     </nav>
 </header>
 
-    <main>
-        <h1 style="margin-bottom: 2rem;">Section 2</h1>
-        <table class="cart-table">
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><div style="display: flex; align-items: center; gap: 1rem;"><div class="img-placeholder" style="width: 40px; height: 40px;"></div> Laptop</div></td>
-                    <td>$1,299.00</td>
-                    <td>1</td>
-                    <td>$1,299.00</td>
-                </tr>
-            </tbody>
-        </table>
-        
-        <div class="cart-totals">
-            <span>Total</span>
-            <span>12,399.00</span>
-            <button class="btn-primary btn-outline">Pay</button>
-            <button class="btn" onclick="window.location.href='payment.html'">Add Coupon</button>
+<main class="cart-container">
+        <div class="cart-header">
+            <h1>Your Shopping Cart</h1>
+            <a href="index.html#products" class="continue-shopping">&larr; Continue Shopping</a>
+        </div>
+
+        <!-- Empty Cart State (Shown automatically if cart has 0 items) -->
+        <div id="empty-cart" class="empty-cart" style="display: none;">
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added any tech gear yet.</p>
+            <a href="index.html#products" class="btn-primary">Browse Products</a>
+        </div>
+
+        <!-- Cart Content (Hidden if cart is empty) -->
+        <div id="cart-content" class="cart-layout">
+            
+            <!-- Left Side: Items Table -->
+            <div class="cart-table-wrapper">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items-body">
+                        <!-- JavaScript injects cart rows here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Right Side: Order Summary & Coupon -->
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+                
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                
+                <div class="summary-row" id="discount-row" style="display: none; color: #BA76E6;">
+                    <span>Discount (<span id="coupon-code-label"></span>)</span>
+                    <span id="cart-discount">-$0.00</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span style="color: #10b981; font-weight: 600;">Free</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+
+                <!-- Coupon Input -->
+                <div class="coupon-box">
+                    <input type="text" id="coupon-input" placeholder="Promo code (try SOCO10)">
+                    <button id="apply-coupon-btn" class="btn-coupon">Apply</button>
+                </div>
+                <p id="coupon-msg" class="coupon-msg"></p>
+
+                <!-- Checkout Button -->
+                <button id="checkout-btn" class="btn-primary" style="width: 100%; text-align: center; margin-top: 1rem;">
+                    Proceed to Payment
+                </button>
+            </div>
+
         </div>
     </main>
- <!-- Footer Section -->
+    
+<!-- Footer Section -->
 <footer class="site-footer">
     
     <!-- Main Vertical Container -->
@@ -130,5 +178,9 @@
 
     </div>
 </footer>
+
+    <!-- Link cart.js right before </body> -->
+    <script src="cart.js"></script>
+    
 </body>
 </html>
