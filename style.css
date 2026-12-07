@@ -1264,9 +1264,196 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
 .auth-tabs a { flex: 1; padding: 1rem; font-weight: 600; color: var(--text-muted); }
 .auth-tabs a.active { color: var(--text-main); border-bottom: 2px solid var(--text-main); }
 
-/* Payment & Account Pages */
-.narrow-container { max-width: 700px; margin: 0 auto; }
-.account-section { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+/* --- Payment Page --- */
+.payment-container {
+    max-width: 760px;
+    margin: 3rem auto 6rem auto;
+    padding: 0 5%;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.payment-card {
+    background: #ffffff;
+    border: 1px solid #f0eef5;
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 6px 25px rgba(59, 46, 90, 0.05);
+}
+
+.payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #f0eef5;
+}
+
+.payment-header h1 {
+    color: #3B2E5A;
+    margin: 0 0 0.35rem 0;
+    font-size: 1.85rem;
+}
+
+.payment-header p {
+    color: #6b7280;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.checkout-total-pill {
+    background: #f8f5fc;
+    border: 1px solid #ebe5f7;
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    text-align: right;
+}
+
+.checkout-total-pill span {
+    display: block;
+    font-size: 0.75rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.checkout-total-pill strong {
+    font-size: 1.4rem;
+    color: #3B2E5A;
+}
+
+.payment-section {
+    margin-bottom: 2rem;
+}
+
+.section-label {
+    display: block;
+    font-weight: 700;
+    color: #3B2E5A;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+/* Payment Method Cards */
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.method-option {
+    position: relative;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.method-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.method-option:hover {
+    border-color: #BA76E6;
+}
+
+.method-option.active {
+    border-color: #BA76E6;
+    background: #faf7fe;
+    box-shadow: 0 4px 12px rgba(186, 118, 230, 0.15);
+}
+
+.method-title {
+    font-weight: 700;
+    color: #3B2E5A;
+    font-size: 0.95rem;
+}
+
+.method-sub {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+/* Notice box for Apple Pay / COD */
+.method-notice {
+    background: #f8f5fc;
+    border: 1px solid #ebe5f7;
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+    color: #3B2E5A;
+}
+
+.method-notice p {
+    margin: 0.35rem 0 0 0;
+    color: #4b5563;
+    font-size: 0.9rem;
+}
+
+.payment-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* Order Success Card */
+.order-success {
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #f0eef5;
+    border-radius: 16px;
+    padding: 4rem 2rem;
+    box-shadow: 0 6px 25px rgba(59, 46, 90, 0.05);
+}
+
+.success-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(to right, #E773C1, #BA76E6);
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+}
+
+.order-success h2 {
+    color: #3B2E5A;
+    margin: 0 0 0.75rem 0;
+}
+
+.order-success p {
+    color: #4b5563;
+    margin: 0 0 0.75rem 0;
+}
+
+.order-meta {
+    margin-bottom: 2rem !important;
+    color: #3B2E5A !important;
+}
+
+@media (max-width: 650px) {
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-card {
+        padding: 1.5rem;
+    }
+}
 
 /* --- 12. Footer Styling --- */
 .site-footer {

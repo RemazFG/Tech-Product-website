@@ -1,71 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Payment - Soco.Tech</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header class="site-header">
-    <nav class="navbar navbar-minimal">
-        <a href="index.html" class="nav-logo">
-            <img src="images/brand-logo/logo-light-2.png" alt="Soco.Tech Logo">
-        </a>
-    </nav>
-</header>
+    <head>
+        <meta charset="UTF-8">
+        <title>Payment - Soco.Tech</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header class="site-header">
+        <nav class="navbar navbar-minimal">
+            <a href="index.html" class="nav-logo">
+                <img src="images/brand-logo/logo-light-2.png" alt="Soco.Tech Logo">
+            </a>
+        </nav>
+    </header>
 
-    <main class="narrow-container">
-        <h1 style="margin-bottom: 1rem;">Payment method</h1>
-        <p style="margin-bottom: 2rem; color: var(--text-muted);">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <main class="payment-container">
+        <a href="cart.html" class="back-link">&larr; Back to Cart</a>
 
-        <form>
-            <div class="input-group">
-                <label>Name on invoice</label>
-                <input type="text">
+        <!-- Payment Form Card -->
+        <div id="payment-card" class="payment-card">
+            <div class="payment-header">
+                <div>
+                    <h1>Checkout & Payment</h1>
+                    <p>Choose your preferred payment method to complete your order.</p>
+                </div>
+                <div class="checkout-total-pill">
+                    <span>Total to Pay</span>
+                    <strong id="payment-total">$0.00</strong>
+                </div>
             </div>
-            <div class="input-group">
-                <label>Card number</label>
-                <input type="text" placeholder="Placeholder">
-            </div>
-            <div class="form-row">
-                <div class="input-group"><label>Expiry</label><input type="text"></div>
-                <div class="input-group"><label>CVV</label><input type="text"></div>
-            </div>
-            <div class="input-group">
-                <label>Email address</label>
-                <input type="email" placeholder="email@example.com">
-            </div>
-            <div class="input-group">
-                <label>Country</label>
-                <select><option>Select one...</option></select>
-            </div>
-            <div class="input-group">
-                <label>Street address</label>
-                <input type="text">
-            </div>
-            <div class="form-row">
-                <div class="input-group"><label>City</label><input type="text"></div>
-                <div class="input-group"><label>State / Province</label><input type="text"></div>
-            </div>
-            
-            <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
-                <button type="button" class="btn btn-outline">Cancel</button>
-                <button type="button" class="btn-primary">Save</button>
-            </div>
-        </form>
-    </main>
-    <!-- Footer Section -->
-<footer class="site-footer">
 
-        <!-- Bottom Horizontal Container (Legal Area) -->
-        <div class="footer-horizontal-bottom">
-            <p>&copy; 2026 Soco.Tech. All rights reserved.</p>
-            <div class="footer-legal-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Cookies Settings</a>
-            </div>
+            <form id="payment-form">
+                <!-- Payment Method Selector -->
+                <div class="payment-section">
+                    <label class="section-label">Select Payment Method</label>
+                    <div class="payment-methods">
+                        <label class="method-option active">
+                            <input type="radio" name="payment-method" value="card" checked>
+                            <span class="method-title">Credit / Debit Card</span>
+                            <span class="method-sub">Visa, Mastercard, Mada</span>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="payment-method" value="apple-pay">
+                            <span class="method-title">Apple Pay</span>
+                            <span class="method-sub">Fast &amp; secure one-tap</span>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="payment-method" value="cod">
+                            <span class="method-title">Cash on Delivery</span>
+                            <span class="method-sub">Pay when gear arrives</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Credit Card Fields (Shown when Card is selected) -->
+                <div id="card-fields" class="payment-section">
+                    <div class="input-group">
+                        <label>Name on card</label>
+                        <input type="text" id="card-name" placeholder="e.g. Remaz Alotaibi" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Card number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7" required>
+                        </div>
+                        <div class="input-group">
+                            <label>CVV</label>
+                            <input type="password" id="card-cvv" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apple Pay Notice (Shown when Apple Pay is selected) -->
+                <div id="apple-pay-box" class="method-notice" style="display: none;">
+                    <strong>Apple Pay Selected</strong>
+                    <p>You will be prompted to confirm your payment with Face ID or Touch ID when you click Pay.</p>
+                </div>
+
+                <!-- Cash on Delivery Notice (Shown when COD is selected) -->
+                <div id="cod-box" class="method-notice" style="display: none;">
+                    <strong>Cash on Delivery Selected</strong>
+                    <p>Please have the exact amount ready or pay via portable card machine upon delivery.</p>
+                </div>
+
+                <!-- Billing & Shipping Info -->
+                <div class="payment-section">
+                    <label class="section-label">Shipping &amp; Contact Details</label>
+                    <div class="input-group">
+                        <label>Email address</label>
+                        <input type="email" id="billing-email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Country</label>
+                        <select id="billing-country" required>
+                            <option value="Saudi Arabia" selected>Saudi Arabia</option>
+                            <option value="UAE">United Arab Emirates</option>
+                            <option value="Kuwait">Kuwait</option>
+                            <option value="Bahrain">Bahrain</option>
+                            <option value="Qatar">Qatar</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Street address</label>
+                        <input type="text" id="billing-address" placeholder="King Fahd Road, Building 12" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>City</label>
+                            <input type="text" id="billing-city" placeholder="Al Khobar" required>
+                        </div>
+                        <div class="input-group">
+                            <label>State / Province</label>
+                            <input type="text" id="billing-state" placeholder="Eastern Province" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="payment-actions">
+                    <a href="cart.html" class="btn-outline-dark">Cancel</a>
+                    <button type="submit" id="pay-submit-btn" class="btn-primary">Pay Now</button>
+                </div>
+            </form>
         </div>
-</footer>
+
+        <!-- Order Confirmation State (Shown after successful payment) -->
+        <div id="order-success" class="order-success" style="display: none;">
+            <div class="success-icon">&#10003;</div>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for shopping with <strong>Soco.Tech</strong>. A confirmation receipt has been sent to <span id="confirm-email"></span>.</p>
+            <p class="order-meta">Payment Method: <strong id="confirm-method"></strong> &bull; Total Paid: <strong id="confirm-total"></strong></p>
+            <a href="index.html" class="btn-primary">Back to Home</a>
+        </div>
+    </main>
+
+        <!-- Footer Section -->
+    <footer class="site-footer">
+
+            <!-- Bottom Horizontal Container (Legal Area) -->
+            <div class="footer-horizontal-bottom">
+                <p>&copy; 2026 Soco.Tech. All rights reserved.</p>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies Settings</a>
+                </div>
+            </div>
+    </footer>
+
+    <!-- Link payment.js right before </body> -->
+    <script src="payment.js"></script>
+    
 </body>
 </html>
