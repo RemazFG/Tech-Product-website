@@ -18,6 +18,7 @@ function saveCart() {
 }
 
 function renderCart() {
+    updateCartBadge();
     if (cart.length === 0) {
         emptyCartEl.style.display = "block";
         cartContentEl.style.display = "none";
@@ -127,3 +128,18 @@ document.getElementById("checkout-btn").addEventListener("click", () => {
 
 // Initial render
 renderCart();
+
+function updateCartBadge() {
+    const badge = document.getElementById("cart-badge");
+    if (!badge) return;
+
+    const currentCart = JSON.parse(localStorage.getItem("socoCart")) || [];
+    const totalItems = currentCart.reduce((sum, item) => sum + item.qty, 0);
+
+    if (totalItems > 0) {
+        badge.textContent = totalItems;
+        badge.style.display = "flex";
+    } else {
+        badge.style.display = "none";
+    }
+}

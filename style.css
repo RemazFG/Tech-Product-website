@@ -146,16 +146,46 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
     gap: 1.5rem;
 }
 
+/* Cart icon */
 .nav-cart-link {
-    text-decoration: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     color: #ffffff;
-    font-weight: 600;
-    font-size: 0.95rem;
-    transition: color 0.2s ease;
+    text-decoration: none;
+    padding: 4px;
+    transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .nav-cart-link:hover {
     color: #E773C1;
+    transform: translateY(-1px);
+}
+
+.cart-icon-svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Notification dot with item count */
+.cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background: linear-gradient(to right, #E773C1, #BA76E6);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    display: none; /* Stays hidden when cart is empty */
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
 }
 
 /* Centers the logo on minimal pages (Login, Signup, Payment) */

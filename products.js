@@ -35,6 +35,7 @@ function addToCart(product) {
         cart.push({ ...product, qty: 1 });
     }
     localStorage.setItem("socoCart", JSON.stringify(cart));
+    updateCartBadge()
     alert(`${product.name} added to your cart!`);
 }
 
@@ -172,3 +173,19 @@ if (detailContainer) {
         `;
     }
 }
+
+function updateCartBadge() {
+    const badge = document.getElementById("cart-badge");
+    if (!badge) return;
+
+    const currentCart = JSON.parse(localStorage.getItem("socoCart")) || [];
+    const totalItems = currentCart.reduce((sum, item) => sum + item.qty, 0);
+
+    if (totalItems > 0) {
+        badge.textContent = totalItems;
+        badge.style.display = "flex";
+    } else {
+        badge.style.display = "none";
+    }
+}
+updateCartBadge()
