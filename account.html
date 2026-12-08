@@ -34,72 +34,177 @@
     </nav>
 </header>
 
-    <main class="narrow-container">
-        <!-- Personal Information -->
-        <section class="account-section">
-            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
-                <div class="img-placeholder" style="width: 80px; height: 80px; border-radius: 50%;"></div>
-                <button class="btn btn-outline">Upload photo</button>
+<main class="account-container">
+        <div class="account-header">
+            <div>
+                <h1>My Account</h1>
+                <p id="welcome-user">Welcome back to Soco.Tech</p>
             </div>
-            
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                <h2>Personal information</h2>
-            </div>
-            <div class="form-row">
-                <div class="input-group"><label>First name and Last name</label><input type="text" placeholder="Enter your first name"></div>
-                <div class="input-group"><label>&nbsp;</label><input type="text" placeholder="Enter your last name"></div>
-            </div>
-            <div class="input-group"><label>Email address</label><input type="email" placeholder="email@example.com"></div>
-            <div class="input-group"><label>Country</label><select><option>Select one...</option></select></div>
-            <div style="text-align: right;"><button class="btn-primary">Save</button></div>
-        </section>
+            <button id="logout-btn" class="btn-outline-dark">Log Out</button>
+        </div>
 
-        <!-- Notifications -->
-        <section class="account-section">
-            <h2>Notifications</h2>
-            <div class="form-row" style="margin-top: 1.5rem;">
-                <div><strong>Choose where you get notified</strong></div>
-                <div><label><input type="checkbox" checked> Email notification</label></div>
-            </div>
-            <div style="text-align: right; margin-top: 1rem;"><button class="btn-primary">Save</button></div>
-        </section>
+        <div class="account-layout">
+            <!-- Left Sidebar Tabs -->
+            <aside class="account-tabs">
+                <button class="account-tab active" data-tab="profile">Personal Info</button>
+                <button class="account-tab" data-tab="orders">Order History</button>
+                <button class="account-tab" data-tab="saved">Saved Products</button>
+                <button class="account-tab" data-tab="security">Settings &amp; Security</button>
+            </aside>
 
-        <!-- Order History -->
-        <section class="account-section">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                <h2>Order History</h2>
-                <!-- <div><button class="btn btn-outline">Button</button> <button class="btn">Button</button></div> -->
-            </div>
-            <table class="cart-table">
-                <tr><th>Order ID</th><th>Price</th><th>Date</th><th>Status</th></tr>
-                <tr><td>Laptop</td><td>hello@relume.io</td><td>1/11/2050</td><td>1/11/2050</td></tr>
-            </table>
-        </section>
+            <!-- Right Content Panels -->
+            <div class="account-panels">
 
-        <!-- Saved Products -->
-        <section class="account-section">
-            <h2>Saved Products</h2>
-            <div class="product-grid" style="margin-top: 1.5rem;">
-                <div class="product-card">
-                    <div class="img-placeholder"></div>
-                    <button class="btn-primary" style="width: 100%; margin-top: 1rem;">Add to cart</button>
-                </div>
-                <div class="product-card">
-                    <div class="img-placeholder"></div>
-                    <button class="btn-primary" style="width: 100%; margin-top: 1rem;">Add to cart</button>
-                </div>
-            </div>
-        </section>
+                <!-- Tab 1: Personal Information -->
+                <section id="tab-profile" class="account-panel active">
+                    <h2>Personal Information</h2>
+                    <div class="profile-photo-row">
+                        <div class="avatar-circle" id="user-avatar">ST</div>
+                        <div>
+                            <button type="button" class="btn-outline-dark" onclick="alert('Photo upload coming soon!')">Upload Photo</button>
+                            <p class="helper-text">JPG or PNG, max 2MB.</p>
+                        </div>
+                    </div>
 
-        <!-- Update Password -->
-        <section class="account-section">
-            <h2>Update Password</h2>
-            <div class="input-group" style="margin-top: 1.5rem;"><label>Current Password*</label><input type="password"></div>
-            <div class="input-group"><label>New Password*</label><input type="password"></div>
-            <div class="input-group"><label>Confirm New Password*</label><input type="password"></div>
-            <button class="btn-primary">Update Password</button>
-        </section>
+                    <form id="profile-form">
+                        <div class="input-group">
+                            <label for="acc-name">Full Name</label>
+                            <input type="text" id="acc-name" placeholder="Your full name">
+                        </div>
+                        <div class="input-group">
+                            <label for="acc-email">Email Address</label>
+                            <input type="email" id="acc-email" disabled>
+                        </div>
+                        <div class="input-group">
+                            <label for="acc-country">Country</label>
+                            <select id="acc-country">
+                                <option value="Saudi Arabia" selected>Saudi Arabia</option>
+                                <option value="UAE">United Arab Emirates</option>
+                                <option value="Kuwait">Kuwait</option>
+                                <option value="Bahrain">Bahrain</option>
+                                <option value="Qatar">Qatar</option>
+                            </select>
+                        </div>
+                        <div class="panel-actions">
+                            <button type="submit" class="btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Tab 2: Order History -->
+                <section id="tab-orders" class="account-panel">
+                    <h2>Order History</h2>
+                    <div class="table-responsive">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Item</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>#ST-1024</strong></td>
+                                    <td>Zenbook OLED</td>
+                                    <td>Dec 8, 2026</td>
+                                    <td>$1,299.00</td>
+                                    <td><span class="status-badge delivered">Delivered</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Tab 3: Saved Products -->
+                <section id="tab-saved" class="account-panel">
+                    <h2>Saved Products</h2>
+                    <div class="saved-grid">
+                        <div class="product-card">
+                            <div>
+                                <div class="img-placeholder">Image</div>
+                                <div class="product-card-info">
+                                    <strong>Zenbook OLED</strong>
+                                    <strong>$1,299</strong>
+                                </div>
+                            </div>
+                            <a href="product-detail.html?id=1" class="btn-primary" style="width: 100%; text-align: center; box-sizing: border-box;">View Product</a>
+                        </div>
+                        <div class="product-card">
+                            <div>
+                                <div class="img-placeholder">Image</div>
+                                <div class="product-card-info">
+                                    <strong>Sony WH-1000XM5</strong>
+                                    <strong>$349</strong>
+                                </div>
+                            </div>
+                            <a href="product-detail.html?id=9" class="btn-primary" style="width: 100%; text-align: center; box-sizing: border-box;">View Product</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab 4: Settings & Security (Notifications + Password Modal Trigger) -->
+                <section id="tab-security" class="account-panel">
+                    <h2>Settings &amp; Security</h2>
+
+                    <div class="security-box">
+                        <div>
+                            <h3>Email Notifications</h3>
+                            <p>Receive order updates and exclusive Soco.Tech offers.</p>
+                        </div>
+                        <label class="toggle-label">
+                            <input type="checkbox" checked> Enabled
+                        </label>
+                    </div>
+
+                    <div class="security-box">
+                        <div>
+                            <h3>Password</h3>
+                            <p>Keep your account secure by updating your password regularly.</p>
+                        </div>
+                        <button type="button" id="open-password-modal" class="btn-primary">Change Password</button>
+                    </div>
+                </section>
+
+            </div>
+        </div>
     </main>
+
+    <!-- Update Password Pop-up Modal -->
+    <div id="password-modal" class="modal-overlay">
+        <div class="modal-content password-modal-card">
+            <button id="close-password-modal" class="modal-close">&times;</button>
+            <h2 style="color: #3B2E5A; margin: 0 0 0.5rem 0;">Update Password</h2>
+            <p style="color: #6b7280; font-size: 0.9rem; margin: 0 0 1.5rem 0;">
+                Enter your current password and choose a new one.
+            </p>
+
+            <div id="password-msg" class="auth-message" style="display: none;"></div>
+
+            <form id="password-form">
+                <div class="input-group">
+                    <label for="current-password">Current Password *</label>
+                    <input type="password" id="current-password" name="current_password" required>
+                </div>
+                <div class="input-group">
+                    <label for="new-password">New Password *</label>
+                    <input type="password" id="new-password" name="new_password" minlength="6" required>
+                </div>
+                <div class="input-group">
+                    <label for="confirm-password">Confirm New Password *</label>
+                    <input type="password" id="confirm-password" name="confirm_password" minlength="6" required>
+                </div>
+
+                <div class="panel-actions" style="margin-top: 1.5rem;">
+                    <button type="button" id="cancel-password-modal" class="btn-outline-dark">Cancel</button>
+                    <button type="submit" id="save-password-btn" class="btn-primary">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
 <!-- Footer Section -->
 <footer class="site-footer">
     
@@ -176,5 +281,8 @@
 
     </div>
 </footer>
+
+    <script src="account.js"></script>
+    
 </body>
 </html>

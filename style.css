@@ -1581,12 +1581,244 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
     }
 }
 
-/* --- 12. Footer Styling --- */
-.site-footer {
-    background-color: #3B2E5A;
-    color: white;
-    padding: 4rem 5% 2rem;
+/* --- Account Page (Tabbed Layout) --- */
+.account-container {
+    max-width: 1150px;
+    margin: 3rem auto 6rem auto;
+    padding: 0 5%;
+    min-height: 60vh;
     font-family: 'Segoe UI', system-ui, sans-serif;
-    width: 1440px;
 }
 
+.account-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.account-header h1 {
+    color: #3B2E5A;
+    margin: 0 0 0.25rem 0;
+    font-size: 2.2rem;
+}
+
+.account-header p {
+    color: #6b7280;
+    margin: 0;
+}
+
+.account-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Sidebar Tabs */
+.account-tabs {
+    background: #ffffff;
+    border: 1px solid #f0eef5;
+    border-radius: 16px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.account-tab {
+    text-align: left;
+    padding: 0.85rem 1rem;
+    border: none;
+    background: transparent;
+    color: #4b5563;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.account-tab:hover {
+    background: #f8f5fc;
+    color: #3B2E5A;
+}
+
+.account-tab.active {
+    background: linear-gradient(to right, #E773C1, #BA76E6);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(186, 118, 230, 0.25);
+}
+
+/* Content Panels */
+.account-panel {
+    display: none;
+    background: #ffffff;
+    border: 1px solid #f0eef5;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(59, 46, 90, 0.04);
+}
+
+.account-panel.active {
+    display: block;
+}
+
+.account-panel h2 {
+    color: #3B2E5A;
+    margin: 0 0 1.5rem 0;
+    font-size: 1.5rem;
+}
+
+.profile-photo-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.avatar-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3B2E5A, #BA76E6);
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.helper-text {
+    color: #6b7280;
+    font-size: 0.8rem;
+    margin: 0.4rem 0 0 0;
+}
+
+.panel-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* Order Status Badge */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.delivered {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+/* Saved Products Grid */
+.saved-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Security Boxes */
+.security-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.25rem;
+    border: 1px solid #f0eef5;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    background: #faf9fc;
+}
+
+.security-box h3 {
+    color: #3B2E5A;
+    font-size: 1.05rem;
+    margin: 0 0 0.25rem 0;
+}
+
+.security-box p {
+    color: #6b7280;
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+.toggle-label {
+    font-weight: 600;
+    color: #3B2E5A;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+/* Password Pop-up Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 14, 34, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.password-modal-card {
+    background: #ffffff;
+    border-radius: 16px;
+    max-width: 440px;
+    width: 100%;
+    padding: 2rem;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #6b7280;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: #3B2E5A;
+}
+
+/* Responsive Tabs on Mobile */
+@media (max-width: 820px) {
+    .account-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .account-tabs {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .account-tab {
+        white-space: nowrap;
+    }
+}

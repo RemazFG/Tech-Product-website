@@ -1,0 +1,117 @@
+// 1. Update Navbar Cart Badge
+function updateCartBadge() {
+    const badge = document.getElementById("cart-badge");
+    if (!badge) return;
+    const currentCart = JSON.parse(localStorage.getItem("socoCart")) || [];
+    const totalItems = currentCart.reduce((sum, item) => sum + item.qty, 0);
+    badge.textContent = totalItems;
+    badge.style.display = totalItems > 0 ? "flex" : "none";
+}
+updateCartBadge();
+
+// 2. Load Logged-In User from PHP Session
+async function loadUserProfile() {
+    try {
+        const res = await fetch("account.php");
+        const data = await res.json();
+
+        if (!data.logged_in) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        document.getElementById("welcome-user").textContent = `Signed in as ${data.user.name}`;
+        document.getElementById("acc-name").value = data.user.name;
+        document.getElementById("acc-email").value = data.user.email;
+
+        // Set avatar initials
+        const initials = data.user.name.split(" ").map(n => n[0]).join("").slice(0, 2);
+        document.getElementById("user-avatar").textContent = initials || "ST";
+    } catch (err) {
+        console.error("Failed to load profile:", err);
+    }
+}
+loadUserProfile();
+
+// 3. Tab Switching
+const tabs = document.querySelectorAll(".account-tab");
+const panels = document.querySelectorAll(".account-panel");
+
+tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+
+        tab.classList.add("active");
+        document.getElementById(`tab-${tab.dataset.tab}`).classList.add("active");
+    });
+});
+
+// 4. Password Modal Open / Close
+const passwordModal = document.getElementById("password-modal");
+const passwordForm = document.getElementById("password-form");
+const passwordMsg = document.getElementById("password-msg");
+
+function closePasswordModal() {
+    passwordModal.classList.remove("active");
+    passwordForm.reset();
+    passwordMsg.style.display = "none";
+}
+
+document.getElementById("open-password-modal").addEventListener("click", () => {
+    passwordModal.classList.add("active");
+});
+
+document.getElementById("close-password-modal").addEventListener("click", closePasswordModal);
+document.getElementById("cancel-password-modal").addEventListener("click", closePasswordModal);
+passwordModal.addEventListener("click", (e) => {
+    if (e.target === passwordModal) closePasswordModal();
+});
+
+// 5. Submit Password Change to PHP
+passwordForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const newPass = document.getElementById("new-password").value;
+    const confirmPass = document.getElementById("confirm-password").value;
+
+    if (newPass !== confirmPass) {
+        passwordMsg.textContent = "New passwords do not match.";
+        passwordMsg.className = "auth-message error";
+        passwordMsg.style.display = "block";
+        return;
+    }
+
+    const btn = document.getElementById("save-password-btn");
+    btn.disabled = true;
+    btn.textContent = "Updating...";
+
+    try {
+        const res = await fetch("update-password.php", {
+            method: "POST",
+            body: new FormData(passwordForm)
+        });
+        const result = await res.json();
+
+        passwordMsg.textContent = result.message;
+        passwordMsg.className = `auth-message ${result.success ? "success" : "error"}`;
+        passwordMsg.style.display = "block";
+
+        if (result.success) {
+            setTimeout(closePasswordModal, 1200);
+        }
+    } catch (err) {
+        passwordMsg.textContent = "Server error. Please try again.";
+        passwordMsg.className = "auth-message error";
+        passwordMsg.style.display = "block";
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Update Password";
+    }
+});
+
+// 6. Log Out
+document.getElementById("logout-btn").addEventListener("click", async () => {
+    await fetch("logout.php");
+    window.location.href = "login.html";
+});
