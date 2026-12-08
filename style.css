@@ -1822,3 +1822,26 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
         white-space: nowrap;
     }
 }
+
+/* Logged-in User Avatar in Navbar */
+.nav-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(to right, #E773C1, #BA76E6);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-avatar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 115, 193, 0.45);
+}
