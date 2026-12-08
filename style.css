@@ -1288,11 +1288,107 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
     }
 }
 
-/* Auth Pages (Login/Signup) */
-.auth-container { max-width: 400px; margin: 4rem auto; text-align: center; }
-.auth-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
-.auth-tabs a { flex: 1; padding: 1rem; font-weight: 600; color: var(--text-muted); }
-.auth-tabs a.active { color: var(--text-main); border-bottom: 2px solid var(--text-main); }
+/* --- Auth Pages (Sign Up & Login) --- */
+.auth-wrapper {
+    min-height: calc(100vh - 85px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 5%;
+    background-color: #faf9fc;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.auth-card {
+    background: #ffffff;
+    border: 1px solid #f0eef5;
+    border-radius: 16px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 8px 30px rgba(59, 46, 90, 0.06);
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f3f0f9;
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.auth-tabs a {
+    text-align: center;
+    padding: 0.6rem;
+    text-decoration: none;
+    color: #6b7280;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.auth-tabs a.active {
+    background: #ffffff;
+    color: #3B2E5A;
+    box-shadow: 0 2px 8px rgba(59, 46, 90, 0.08);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.auth-header h1 {
+    color: #3B2E5A;
+    font-size: 1.75rem;
+    margin: 0 0 0.4rem 0;
+}
+
+.auth-header p {
+    color: #6b7280;
+    font-size: 0.92rem;
+    margin: 0;
+}
+
+.auth-message {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+.auth-message.error {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.auth-message.success {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+}
+
+.auth-footer-text {
+    text-align: center;
+    margin: 1.5rem 0 0 0;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.auth-footer-text a {
+    color: #BA76E6;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer-text a:hover {
+    text-decoration: underline;
+}
 
 /* --- Payment Page --- */
 .payment-container {
