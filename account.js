@@ -115,3 +115,40 @@ document.getElementById("logout-btn").addEventListener("click", async () => {
     await fetch("logout.php");
     window.location.href = "login.html";
 });
+
+// Save Profile Changes
+const profileForm = document.getElementById("profile-form");
+
+if (profileForm) {
+    profileForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const newName = document.getElementById("acc-name").value.trim();
+        const formData = new FormData();
+        formData.append("name", newName);
+
+        try {
+            const res = await fetch("update-profile.php", {
+                method: "POST",
+                body: formData
+            });
+            const result = await res.json();
+
+            if (result.success) {
+                // Update page text and avatar initials immediately
+                document.getElementById("welcome-user").textContent = `Signed in as ${result.name}`;
+                const initials = result.name.split(" ").map(n => n[0]).join("").slice(0, 2);
+                document.getElementById("user-avatar").textContent = initials || "ST";
+
+                const navAvatar = document.querySelector(".nav-avatar");
+                if (navAvatar) navAvatar.textContent = initials || "ST";
+
+                alert("Profile updated successfully!");
+            } else {
+                alert(result.message || "Update failed.");
+            }
+        } catch (err) {
+            alert("Server error. Please try again.");
+        }
+    });
+}
