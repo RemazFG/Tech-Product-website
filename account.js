@@ -152,3 +152,58 @@ if (profileForm) {
         }
     });
 }
+
+// 7. Load & Render Saved Products from localStorage
+function renderSavedProducts() {
+    const savedGrid = document.getElementById("saved-products-grid");
+    if (!savedGrid) return;
+
+    const saved = JSON.parse(localStorage.getItem("socoSaved")) || [];
+
+    if (saved.length === 0) {
+        savedGrid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 2rem 0; color: #6b7280;">
+                <p style="margin-bottom: 1rem;">You haven't saved any products yet.</p>
+                <a href="index.html#products" class="btn-primary">Browse Products</a>
+            </div>
+        `;
+        return;
+    }
+
+    savedGrid.innerHTML = "";
+
+    saved.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+            <div>
+                <div class="img-placeholder">
+                    ${product.image ? `<img src="${product.image}" alt="${product.name}">` : "Image"}
+                </div>
+                <div class="product-card-info">
+                    <strong>${product.name}</strong>
+                    <strong>$${product.price.toLocaleString()}</strong>
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                <a href="product-detail.html?id=${product.id}" class="btn-primary" style="flex: 1; text-align: center;">View</a>
+                <button type="button" class="btn-outline-dark remove-saved-btn" style="padding: 0.5rem 0.75rem;">Remove</button>
+            </div>
+        `;
+
+        card.querySelector(".remove-saved-btn").addEventListener("click", () => {
+            removeSavedProduct(product.id);
+        });
+
+        savedGrid.appendChild(card);
+    });
+}
+
+function removeSavedProduct(id) {
+    let saved = JSON.parse(localStorage.getItem("socoSaved")) || [];
+    saved = saved.filter(item => item.id !== id);
+    localStorage.setItem("socoSaved", JSON.stringify(saved));
+    renderSavedProducts();
+}
+
+renderSavedProducts();
