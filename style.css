@@ -1845,3 +1845,79 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(231, 115, 193, 0.45);
 }
+
+/* Save Heart Button on Product Cards */
+.product-card .img-placeholder {
+    position: relative;
+}
+
+.save-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #e5e7eb;
+    background: rgba(255, 255, 255, 0.92);
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    transition: all 0.2s ease;
+}
+
+.save-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.save-btn:hover {
+    border-color: #E773C1;
+    color: #E773C1;
+    transform: scale(1.08);
+}
+
+.save-btn.saved {
+    background: #fdf2f8;
+    border-color: #E773C1;
+    color: #E773C1;
+}
+
+.save-btn.saved svg {
+    fill: #E773C1;
+}
+
+/* Save Button on Product Detail Page */
+.save-btn-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    background: #ffffff;
+    color: #3B2E5A;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.save-btn-detail svg {
+    width: 18px;
+    height: 18px;
+}
+
+.save-btn-detail:hover,
+.save-btn-detail.saved {
+    border-color: #E773C1;
+    color: #E773C1;
+    background: #fdf2f8;
+}
+
+.save-btn-detail.saved svg {
+    fill: #E773C1;
+}
