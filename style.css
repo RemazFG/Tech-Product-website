@@ -1,3 +1,72 @@
+/* Smooth scrolling + prevent scrollbar from shifting the page left/right */
+html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+}
+
+section[id],
+div[id] {
+    scroll-margin-top: 90px;
+}
+
+/* Enable cross-page transitions */
+@view-transition {
+    navigation: auto;
+}
+
+/* 1. Lock the header so it NEVER moves during transitions */
+.site-header {
+    view-transition-name: site-header;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+    animation: none;
+}
+
+/* 2. Default page transition (for Home, Cart, Account, Product Detail) */
+::view-transition-old(root) {
+    animation: 0.22s ease-out both slide-out;
+}
+
+::view-transition-new(root) {
+    animation: 0.28s ease-out both slide-in;
+}
+
+@keyframes slide-out {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes slide-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. On Login & Sign Up pages: turn off whole-page slide so ONLY the white square moves */
+html:has(.auth-card)::view-transition-old(root),
+html:has(.auth-card)::view-transition-new(root) {
+    animation: none;
+}
+
+.auth-card {
+    view-transition-name: auth-card;
+}
+
+::view-transition-old(auth-card),
+::view-transition-new(auth-card) {
+    animation-duration: 0.2s;
+}
+
+.auth-tabs a.active {
+    view-transition-name: auth-active-tab;
+}
+
+::view-transition-group(auth-active-tab) {
+    animation-duration: 0.3s;
+    animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
 /* --- Global Variables & Reset --- */
 :root {
     --primary: #372345; /* Wireframe Purple */
