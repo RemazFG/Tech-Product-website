@@ -27,3 +27,30 @@ async function updateNavbarAuth() {
 }
 
 updateNavbarAuth();
+
+// Newsletter Subscribe Feedback
+const newsletterBtn = document.querySelector(".newsletter-btn");
+const newsletterInput = document.querySelector(".newsletter-input");
+const newsletterFeedback = document.querySelector(".newsletter-feedback");
+
+if (newsletterBtn && newsletterInput) {
+    newsletterBtn.addEventListener("click", () => {
+        const email = newsletterInput.value.trim();
+
+        if (!email || !newsletterInput.checkValidity()) {
+            if (newsletterFeedback) {
+                newsletterFeedback.textContent = "Please enter a valid email address.";
+                newsletterFeedback.style.color = "#f472b6";
+                newsletterFeedback.style.display = "block";
+            }
+            return;
+        }
+
+        if (newsletterFeedback) {
+            newsletterFeedback.textContent = "Thanks for subscribing to Soco.Tech!";
+            newsletterFeedback.style.color = "#4ade80";
+            newsletterFeedback.style.display = "block";
+        }
+        newsletterInput.value = "";
+    });
+}
