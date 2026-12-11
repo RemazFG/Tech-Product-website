@@ -8,6 +8,12 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
+if (!isset($_SESSION["user_id"])) {
+    http_response_code(401);
+    echo json_encode(["success" => false, "message" => "You must be logged in to place an order."]);
+    exit;
+}
+
 $data = json_decode(file_get_contents("php://input"), true);
 
 $email = trim($data["email"] ?? "");
@@ -15,7 +21,7 @@ $paymentMethod = trim($data["payment_method"] ?? "");
 $address = trim($data["shipping_address"] ?? "");
 $total = (float)($data["total"] ?? 0);
 $items = $data["items"] ?? [];
-$userId = $_SESSION["user_id"] ?? null;
+$userId = $_SESSION["user_id"];
 
 if (empty($email) || empty($items) || $total <= 0) {
     echo json_encode(["success" => false, "message" => "Invalid order data."]);

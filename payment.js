@@ -14,6 +14,30 @@ const applePayBox = document.getElementById("apple-pay-box");
 const codBox = document.getElementById("cod-box");
 const cardInputs = cardFields.querySelectorAll("input");
 
+
+// Require login to access payment page
+async function checkPaymentAuth() {
+    try {
+        const res = await fetch("account.php");
+        const data = await res.json();
+
+        if (!data.logged_in) {
+            alert("Please log in or sign up to complete your order.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        // Auto-fill billing email with the logged-in user's email
+        const emailInput = document.getElementById("billing-email");
+        if (emailInput && !emailInput.value) {
+            emailInput.value = data.user.email;
+        }
+    } catch (err) {
+        window.location.href = "login.html";
+    }
+}
+checkPaymentAuth();
+
 methodRadios.forEach((radio) => {
     radio.addEventListener("change", () => {
         // Highlight selected card

@@ -121,9 +121,22 @@ document.getElementById("apply-coupon-btn").addEventListener("click", () => {
     renderCart();
 });
 
-// Proceed to Payment
-document.getElementById("checkout-btn").addEventListener("click", () => {
-    window.location.href = "payment.html";
+// Proceed to Payment (Requires Login)
+document.getElementById("checkout-btn").addEventListener("click", async () => {
+    try {
+        const res = await fetch("account.php");
+        const data = await res.json();
+
+        if (!data.logged_in) {
+            alert("Please log in or create an account to place an order.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        window.location.href = "payment.html";
+    } catch (err) {
+        alert("Could not verify login status. Please try again.");
+    }
 });
 
 // Initial render
