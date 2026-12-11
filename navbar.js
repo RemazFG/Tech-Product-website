@@ -54,3 +54,40 @@ if (newsletterBtn && newsletterInput) {
         newsletterInput.value = "";
     });
 }
+
+// Mobile Hamburger Menu Toggle
+function initMobileNavbar() {
+    const navLinks = document.querySelector(".navbar .nav-links");
+    const navActions = document.querySelector(".navbar .nav-actions");
+    if (!navLinks || !navActions) return;
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "nav-toggle";
+    toggleBtn.setAttribute("aria-label", "Toggle navigation menu");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    toggleBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    `;
+
+    navActions.appendChild(toggleBtn);
+
+    toggleBtn.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Close menu when a nav link is clicked
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            toggleBtn.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
+initMobileNavbar();

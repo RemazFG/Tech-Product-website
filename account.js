@@ -113,6 +113,8 @@ passwordForm.addEventListener("submit", async (e) => {
 // 6. Log Out
 document.getElementById("logout-btn").addEventListener("click", async () => {
     await fetch("logout.php");
+    localStorage.removeItem("socoCart");
+    localStorage.removeItem("socoCheckoutTotal");
     window.location.href = "login.html";
 });
 
