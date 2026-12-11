@@ -1,4 +1,5 @@
 let products = [];
+let savedProductIds = [];
 
 // ==========================================
 // SHARED CART & WISHLIST HELPERS
@@ -31,27 +32,39 @@ function addToCart(product) {
     alert(`${product.name} added to your cart!`);
 }
 
-function getSavedProducts() {
-    return JSON.parse(localStorage.getItem("socoSaved")) || [];
-}
-
 function isProductSaved(id) {
-    return getSavedProducts().some(item => item.id === id);
+    return savedProductIds.includes(id);
 }
 
-function toggleSaveProduct(product, btn) {
-    let saved = getSavedProducts();
-    const exists = saved.some(item => item.id === product.id);
+async function toggleSaveProduct(product, btn) {
+    try {
+        const res = await fetch("toggle-saved.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ product_id: product.id })
+        });
+        const result = await res.json();
 
-    if (exists) {
-        saved = saved.filter(item => item.id !== product.id);
-        btn.classList.remove("saved");
-    } else {
-        saved.push(product);
-        btn.classList.add("saved");
+        if (result.require_login) {
+            alert("Please log in to save products to your account.");
+            window.location.href = "login.html";
+            return false;
+        }
+
+        if (result.success) {
+            if (result.saved) {
+                if (!savedProductIds.includes(product.id)) savedProductIds.push(product.id);
+                btn.classList.add("saved");
+            } else {
+                savedProductIds = savedProductIds.filter(id => id !== product.id);
+                btn.classList.remove("saved");
+            }
+            return result.saved;
+        }
+    } catch (err) {
+        alert("Could not update saved products. Please try again.");
     }
-
-    localStorage.setItem("socoSaved", JSON.stringify(saved));
+    return isProductSaved(product.id);
 }
 
 const heartSVG = `
@@ -202,10 +215,9 @@ function initDetailPage() {
         });
 
         const detailSaveBtn = document.getElementById("detail-save-btn");
-        detailSaveBtn.addEventListener("click", () => {
-            toggleSaveProduct(product, detailSaveBtn);
-            detailSaveBtn.querySelector("span").textContent =
-                detailSaveBtn.classList.contains("saved") ? "Saved" : "Save";
+        detailSaveBtn.addEventListener("click", async () => {
+            const isNowSaved = await toggleSaveProduct(product, detailSaveBtn);
+            detailSaveBtn.querySelector("span").textContent = isNowSaved ? "Saved" : "Save";
         });
     } else {
         detailContainer.innerHTML = `
@@ -240,3 +252,27 @@ async function loadProducts() {
 
 updateCartBadge();
 loadProducts();
+
+async function loadProducts() {
+    try {
+        const [prodRes, savedRes] = await Promise.all([
+            fetch("get-products.php"),
+            fetch("get-saved.php")
+        ]);
+
+        const prodData = await prodRes.json();
+        const savedData = await savedRes.json();
+
+        if (savedData.logged_in) {
+            savedProductIds = savedData.saved_ids || [];
+        }
+
+        if (prodData.success) {
+            products = prodData.products;
+            initHomePage();
+            initDetailPage();
+        }
+    } catch (err) {
+        console.error("Could not load products from server:", err);
+    }
+}
