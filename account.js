@@ -207,3 +207,50 @@ function removeSavedProduct(id) {
 }
 
 renderSavedProducts();
+
+// 8. Load Order History from MySQL
+async function loadOrderHistory() {
+    const tbody = document.getElementById("order-history-body");
+    if (!tbody) return;
+
+    try {
+        const res = await fetch("get-orders.php");
+        const data = await res.json();
+
+        if (!data.success || data.orders.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 2rem; color: #6b7280;">
+                        You haven't placed any orders yet.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = "";
+
+        data.orders.forEach(order => {
+            const dateStr = new Date(order.created_at).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            });
+            const statusClass = order.status.toLowerCase() === "delivered" ? "delivered" : "processing";
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>#ST-${order.id}</strong></td>
+                <td>${order.items_summary || "Tech Gear"}</td>
+                <td>${dateStr}</td>
+                <td>$${parseFloat(order.total_amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                <td><span class="status-badge ${statusClass}">${order.status}</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } catch (err) {
+        console.error("Failed to load order history:", err);
+    }
+}
+
+loadOrderHistory();

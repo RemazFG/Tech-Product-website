@@ -42,9 +42,15 @@ methodRadios.forEach((radio) => {
     });
 });
 
-// Handle Form Submission
-document.getElementById("payment-form").addEventListener("submit", (e) => {
+// Handle Form Submission & Save Order to MySQL
+document.getElementById("payment-form").addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    const cart = JSON.parse(localStorage.getItem("socoCart")) || [];
+    if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+    }
 
     const selectedMethod = document.querySelector('input[name="payment-method"]:checked').value;
     const methodNames = {
@@ -53,18 +59,53 @@ document.getElementById("payment-form").addEventListener("submit", (e) => {
         "cod": "Cash on Delivery"
     };
 
-    const email = document.getElementById("billing-email").value;
+    const email = document.getElementById("billing-email").value.trim();
+    const address = [
+        document.getElementById("billing-address").value.trim(),
+        document.getElementById("billing-city").value.trim(),
+        document.getElementById("billing-state").value.trim(),
+        document.getElementById("billing-country").value
+    ].filter(Boolean).join(", ");
 
-    // Populate confirmation screen
-    document.getElementById("confirm-email").textContent = email;
-    document.getElementById("confirm-method").textContent = methodNames[selectedMethod];
-    document.getElementById("confirm-total").textContent = formattedTotal;
+    payBtn.disabled = true;
+    payBtn.textContent = "Processing...";
 
-    // Clear cart after checkout
-    localStorage.removeItem("socoCart");
-    localStorage.removeItem("socoCheckoutTotal");
+    try {
+        const res = await fetch("create-order.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                email: email,
+                payment_method: methodNames[selectedMethod],
+                shipping_address: address,
+                total: savedTotal,
+                items: cart
+            })
+        });
+        const result = await res.json();
 
-    // Show confirmation state
-    document.getElementById("payment-card").style.display = "none";
-    document.getElementById("order-success").style.display = "block";
+        if (!result.success) {
+            alert(result.message || "Could not complete order.");
+            payBtn.disabled = false;
+            payBtn.textContent = `Pay ${formattedTotal}`;
+            return;
+        }
+
+        // Populate confirmation screen
+        document.getElementById("confirm-email").textContent = email;
+        document.getElementById("confirm-method").textContent = `${methodNames[selectedMethod]} (Order #ST-${result.order_id})`;
+        document.getElementById("confirm-total").textContent = formattedTotal;
+
+        // Clear cart after checkout
+        localStorage.removeItem("socoCart");
+        localStorage.removeItem("socoCheckoutTotal");
+
+        // Show confirmation state
+        document.getElementById("payment-card").style.display = "none";
+        document.getElementById("order-success").style.display = "block";
+    } catch (err) {
+        alert("Server error. Make sure PHP/MySQL is running.");
+        payBtn.disabled = false;
+        payBtn.textContent = `Pay ${formattedTotal}`;
+    }
 });

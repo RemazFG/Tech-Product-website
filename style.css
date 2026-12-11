@@ -1740,6 +1740,11 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
     color: #059669;
 }
 
+.status-badge.processing {
+    background: #f3e8ff;
+    color: #7c3aed;
+}
+
 /* Saved Products Grid */
 .saved-grid {
     display: grid;
